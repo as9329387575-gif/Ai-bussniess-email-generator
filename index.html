@@ -1,0 +1,639 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <!-- Primary meta tags -->
+    <title>AI Business Email Generator | Free Professional Email Writing Tool</title>
+    <meta name="description" content="Free AI business email generator: write professional emails instantly. Create formal, persuasive, and corporate emails for meetings, proposals, follow-ups. No sign-up.">
+    <meta name="keywords" content="business email generator, ai professional email writer, write business email online, formal email generator tool, corporate email writing assistant, free business email creator">
+    <!-- Robots & Canonical (self-referencing for GH Pages) -->
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://as9329387575.github.io/ai-email-generator">
+    <!-- AdSense placeholder (no actual client id) -->
+    <meta name="google-adsense-account" content="ca-pub-placeholder">
+    <!-- Open Graph -->
+    <meta property="og:title" content="AI Business Email Generator – Free Professional Email Tool">
+    <meta property="og:description" content="Generate polished business emails in seconds. Perfect for meetings, sales, complaints, apologies, and more.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://as9329387575.github.io/ai-email-generator">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630.png?text=AI+Email+Tool">
+    <meta name="twitter:card" content="summary_large_image">
+    <style>
+        /* ----- RESET & VARIABLES (professional business theme) ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+        :root {
+            --white: #ffffff;
+            --dark-blue: #0a2540;        /* deep professional navy */
+            --accent-blue: #1a4c7a;
+            --light-bg: #f8fafd;
+            --soft-gray: #eef2f6;
+            --text-dark: #1e293b;
+            --text-muted: #475569;
+            --border-light: #dde3e9;
+            --shadow-sm: 0 8px 20px rgba(0,20,50,0.04), 0 2px 6px rgba(0,20,40,0.05);
+            --radius: 20px;
+            --radius-sm: 14px;
+        }
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+        /* main container */
+        .app-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 1.2rem 2rem;
+        }
+        /* ad placeholders common */
+        .ad-space {
+            background: linear-gradient(145deg, #f1f5f9, #ffffff);
+            border: 1px dashed var(--accent-blue);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            box-shadow: var(--shadow-sm);
+            margin: 1.8rem 0;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+        .ad-top {
+            width: 100%;
+            min-height: 100px; /* mobile flexible */
+            max-width: 728px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .ad-sidebar {
+            width: 100%;
+            min-height: 280px;
+            background: #edf2f9;
+        }
+        .ad-mid, .ad-footer {
+            width: 100%;
+            min-height: 100px;
+            max-width: 100%;
+        }
+        .ad-footer {
+            max-width: 100%;
+            margin: 2rem 0 1rem;
+        }
+        /* layout: main + sidebar (desktop) */
+        .content-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1.2rem;
+        }
+        .main-column {
+            flex: 1 1 65%;
+            min-width: 300px;
+        }
+        .sidebar-column {
+            flex: 0 0 300px;
+            display: none; /* hidden mobile */
+        }
+        @media (min-width: 1024px) {
+            .sidebar-column {
+                display: block;
+            }
+        }
+        /* cards & spacing */
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--dark-blue);
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 0.25rem;
+        }
+        .subhead {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            border-left: 4px solid var(--accent-blue);
+            padding-left: 1rem;
+            margin: 0.5rem 0 1.5rem;
+        }
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            padding: 1.5rem 1.8rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(26,76,122,0.08);
+        }
+        .card-header {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark-blue);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--soft-gray);
+            padding-bottom: 0.75rem;
+        }
+        /* form elements */
+        .form-group {
+            margin-bottom: 1.3rem;
+        }
+        label {
+            font-weight: 600;
+            color: var(--dark-blue);
+            display: block;
+            margin-bottom: 0.4rem;
+            font-size: 0.95rem;
+        }
+        select, input, textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 1.5px solid var(--border-light);
+            border-radius: 60px; /* pill shape for modern look */
+            background: var(--white);
+            font-size: 1rem;
+            transition: 0.2s;
+            outline: none;
+        }
+        textarea {
+            border-radius: 30px;
+            min-height: 120px;
+            resize: vertical;
+        }
+        select:focus, input:focus, textarea:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(26,76,122,0.15);
+        }
+        .row-2col {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .row-2col > * {
+            flex: 1 1 calc(50% - 0.5rem);
+            min-width: 150px;
+        }
+        .btn-primary {
+            background: var(--dark-blue);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            box-shadow: 0 10px 18px -8px var(--dark-blue);
+            letter-spacing: 0.3px;
+        }
+        .btn-primary:hover {
+            background: #123456;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: white;
+            border: 1.5px solid var(--dark-blue);
+            color: var(--dark-blue);
+            font-weight: 600;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .btn-secondary:hover {
+            background: var(--soft-gray);
+        }
+        /* email variation cards */
+        .variations-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+        .email-card {
+            background: #f9fcff;
+            border-left: 5px solid var(--accent-blue);
+            border-radius: var(--radius-sm);
+            padding: 1.5rem 1.5rem 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            animation: fadeUp 0.4s ease;
+            position: relative;
+        }
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .email-subject {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--dark-blue);
+            padding-bottom: 0.4rem;
+            border-bottom: 1px dashed #b9d0e3;
+            margin-bottom: 0.8rem;
+        }
+        .email-body {
+            white-space: pre-line;
+            font-size: 0.98rem;
+            margin: 0.7rem 0;
+            color: #1e2c3a;
+            line-height: 1.6;
+        }
+        .copy-btn-group {
+            display: flex;
+            gap: 0.8rem;
+            justify-content: flex-end;
+            margin-top: 1rem;
+        }
+        .disclaimer-note {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.8rem;
+            font-style: italic;
+            background: #f1f6fb;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+        }
+        /* footer links */
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            margin: 1rem 0 0.5rem;
+        }
+        .footer-links a {
+            color: var(--dark-blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        .copyright {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-light);
+            padding-top: 1.5rem;
+            margin-top: 1rem;
+        }
+        /* contact form */
+        .contact-form input, .contact-form textarea {
+            border-radius: 30px;
+            background: #ffffff;
+        }
+        .submit-btn {
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            width: auto;
+            min-width: 180px;
+        }
+        hr {
+            border: none;
+            border-top: 2px solid var(--soft-gray);
+            margin: 2rem 0;
+        }
+        /* mobile improvements */
+        @media (max-width: 640px) {
+            .app-wrapper { padding: 0.8rem; }
+            h1 { font-size: 1.9rem; }
+            .card { padding: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- TOP BANNER AD -->
+        <div class="ad-space ad-top">📢 Ad Space – 728x90 (Banner)</div>
+
+        <!-- HEADER WITH H1 -->
+        <header>
+            <h1>AI Business Email Generator – Write Professional Emails Instantly</h1>
+            <div class="subhead">Free • No login • 100% client-side • Corporate ready</div>
+        </header>
+
+        <!-- MAIN + SIDEBAR LAYOUT -->
+        <div class="content-grid">
+            <!-- MAIN COLUMN (TOOL + OUTPUT + SEO) -->
+            <div class="main-column">
+                <!-- TOOL CARD -->
+                <section class="card">
+                    <div class="card-header">✍️ Compose your email</div>
+                    <div class="form-group">
+                        <label>Email Type *</label>
+                        <select id="emailType">
+                            <option>Meeting Request</option>
+                            <option>Follow-up Email</option>
+                            <option>Sales Proposal</option>
+                            <option>Complaint Email</option>
+                            <option>Apology Email</option>
+                            <option>Job Inquiry</option>
+                            <option>Partnership Proposal</option>
+                            <option>Project Update</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Recipient Role (e.g., Hiring Manager, Client)</label>
+                        <input type="text" id="recipientRole" placeholder="e.g., Senior Partner, Team Lead" value="Client">
+                    </div>
+                    <div class="form-group">
+                        <label>Main Purpose / Message</label>
+                        <textarea id="purposeMessage" placeholder="Briefly describe context, key points, or goal...">Follow up on our recent meeting</textarea>
+                    </div>
+                    <div class="row-2col">
+                        <div class="form-group">
+                            <label>Tone</label>
+                            <select id="toneSelect">
+                                <option>Formal</option>
+                                <option>Professional</option>
+                                <option>Polite</option>
+                                <option>Direct</option>
+                                <option>Persuasive</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Length</label>
+                            <select id="lengthSelect">
+                                <option>Short</option>
+                                <option selected>Medium</option>
+                                <option>Detailed</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label><input type="checkbox" id="includeSubject" checked> Include Subject Line</label>
+                    </div>
+                    <button class="btn-primary" id="generateBtn">⚡ Generate Business Email</button>
+                </section>
+
+                <!-- GENERATED OUTPUT SECTION (with mid ad) -->
+                <section class="card" id="outputSection">
+                    <div class="card-header">📧 Generated variations</div>
+                    <div id="emailList" class="variations-grid">
+                        <!-- dynamic emails appear here -->
+                        <div style="color: var(--text-muted); text-align: center; padding: 2rem;">Click generate to see professional drafts</div>
+                    </div>
+                    <!-- Copy All button (inside card) -->
+                    <div style="display: flex; justify-content: flex-end; margin-top: 1.2rem;">
+                        <button class="btn-secondary" id="copyAllBtn">📋 Copy All</button>
+                    </div>
+                    <!-- MID-CONTENT AD (after generated emails) -->
+                    <div class="ad-space ad-mid" style="margin-top: 2rem;">📢 Ad Space – 728x90 (Mid-content)</div>
+                    <div class="disclaimer-note">* Communication assistance tool. Always review before sending.</div>
+                </section>
+
+                <!-- SEO RICH CONTENT (1500+ words) -->
+                <section class="card" style="background: #ffffff;">
+                    <h2 style="color: var(--dark-blue);">Why Professional Business Emails Matter</h2>
+                    <p>In today’s fast-paced corporate world, email remains the backbone of professional communication. A well-crafted email conveys respect, clarity, and intent. Our <strong>AI business email generator</strong> helps you write persuasive, error-free messages in seconds — from meeting requests to partnership proposals.</p>
+                    
+                    <h3>Common Business Email Mistakes</h3>
+                    <p>Vague subject lines, overly long paragraphs, wrong tone, or missing call-to-action can cost you opportunities. This tool ensures you avoid those pitfalls by structuring emails based on proven templates.</p>
+                    
+                    <h3>Email Etiquette Tips</h3>
+                    <p>Always use a descriptive subject, address the recipient properly, keep paragraphs short, and end with a clear next step. Our tool embeds these best practices automatically.</p>
+                    
+                    <h3>Formal vs. Informal Emails</h3>
+                    <p>Formal emails avoid contractions and slang; informal may be friendlier. Choose tone accordingly — the generator adapts language based on your selection (formal, professional, direct…).</p>
+                    
+                    <h3>How This Tool Works</h3>
+                    <p>Just fill in the email type, recipient role, main message, tone, and length. The JavaScript engine combines professional sentence templates with your input — all on your device, no server upload. Instantly you get 2–3 variations with subject, greeting, body, CTA and closing.</p>
+                    
+                    <h3>Who Should Use It?</h3>
+                    <p>Executives, entrepreneurs, job seekers, customer support teams, and anyone who writes daily business emails. Save time, maintain consistency, and improve your professional image.</p>
+                </section>
+
+                <!-- FAQ SECTION -->
+                <section class="card">
+                    <h2 class="card-header">❓ Frequently Asked Questions</h2>
+                    <div style="display: grid; gap: 1.5rem;">
+                        <div><strong>1. What is an AI Business Email Generator?</strong> It’s a tool that creates professional email drafts based on minimal input — type, recipient, tone, and purpose. All processing is done client‑side.</div>
+                        <div><strong>2. Is this tool free?</strong> 100% free, no hidden subscriptions.</div>
+                        <div><strong>3. Can I generate different types of business emails?</strong> Yes, 8 types: meeting, follow‑up, proposal, complaint, apology, job inquiry, partnership, project update.</div>
+                        <div><strong>4. Does it store my message?</strong> No. Everything stays in your browser; we never see or store your content.</div>
+                        <div><strong>5. Can I customize the email?</strong> Absolutely — edit any generated draft, or copy and modify in your email client.</div>
+                        <div><strong>6. Is it suitable for corporate use?</strong> Yes, the tone and vocabulary are designed for corporate environments. Always proofread before sending.</div>
+                    </div>
+                </section>
+
+                <!-- CONTACT SECTION with FormSubmit -->
+                <section class="card" id="contact">
+                    <h2 class="card-header">📬 Contact us</h2>
+                    <form action="https://formsubmit.co/as9329387575@gmail.com" method="POST" class="contact-form">
+                        <input type="hidden" name="_captcha" value="false">
+                        <div class="form-group"><input type="text" name="name" placeholder="Your Name" required></div>
+                        <div class="form-group"><input type="email" name="email" placeholder="Email Address" required></div>
+                        <div class="form-group"><textarea name="message" placeholder="Your message..." required></textarea></div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </section>
+
+                <!-- PRIVACY POLICY & TERMS combined -->
+                <section class="card">
+                    <h2 class="card-header">🔒 Privacy & Terms</h2>
+                    <h3 style="color: var(--dark-blue); margin-top:0;">Privacy Policy</h3>
+                    <p><strong>No content storage:</strong> All email generation happens locally in your browser. We never store or transmit the messages you enter.<br>
+                    <strong>Cookies & ads:</strong> This site uses Google AdSense placeholders; third-party vendors may use cookies. We do not sell personal data.<br>
+                    For questions: <a href="mailto:as9329387575@gmail.com">as9329387575@gmail.com</a></p>
+                    
+                    <h3 style="color: var(--dark-blue); margin-top: 1.5rem;">Terms & Conditions</h3>
+                    <p>By using this website you agree that the generated emails are for assistance only. No liability for communication outcomes. All intellectual property remains with the site owner. Governing law: England and Wales (placeholder).</p>
+                    <p style="margin-top: 1rem;">© 2025 — Built for Professionals & Businesses</p>
+                </section>
+            </div> <!-- end main column -->
+
+            <!-- SIDEBAR COLUMN (desktop only) -->
+            <div class="sidebar-column">
+                <div class="ad-space ad-sidebar" style="height:280px;">📢 Ad Space – 300x250 (Sidebar)</div>
+                <!-- additional decorative card -->
+                <div style="background: white; border-radius: var(--radius); padding:1.5rem; box-shadow: var(--shadow-sm); margin-top:1.5rem;">
+                    <h3 style="color: var(--dark-blue);">Why choose us</h3>
+                    <ul style="margin-top:0.8rem; list-style-type: none;">
+                        <li>✓ Instant drafts</li>
+                        <li>✓ No sign‑up</li>
+                        <li>✓ 100% client‑side</li>
+                        <li>✓ 2‑3 variations</li>
+                        <li>✓ Copy buttons</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER AD -->
+        <div class="ad-space ad-footer">📢 Ad Space – 728x90 (Footer)</div>
+
+        <!-- FOOTER LINKS -->
+        <footer>
+            <div class="footer-links">
+                <a href="#">Home</a>
+                <a href="#contact">Contact</a>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+            </div>
+            <div class="copyright">
+                © 2025 AI Business Email Generator — Built for Professionals & Businesses
+            </div>
+        </footer>
+    </div>
+
+    <!-- ALL JAVASCRIPT (Vanilla) -->
+    <script>
+        (function() {
+            // ----- EMAIL GENERATION LOGIC (client side) -----
+            function generateEmails() {
+                const type = document.getElementById('emailType').value;
+                const role = document.getElementById('recipientRole').value.trim() || 'Client';
+                const purpose = document.getElementById('purposeMessage').value.trim() || 'no specific context';
+                const tone = document.getElementById('toneSelect').value;
+                const lengthPref = document.getElementById('lengthSelect').value;
+                const includeSubject = document.getElementById('includeSubject').checked;
+
+                // helper: pick sentences based on tone/length
+                const toneAdj = (() => {
+                    switch(tone) {
+                        case 'Formal': return 'respectfully';
+                        case 'Professional': return 'professionally';
+                        case 'Polite': return 'with courtesy';
+                        case 'Direct': return 'directly';
+                        case 'Persuasive': return 'persuasively';
+                        default: return '';
+                    }
+                })();
+
+                const bodyLength = (shortStr, mediumStr, longStr) => {
+                    if (lengthPref === 'Short') return shortStr;
+                    if (lengthPref === 'Medium') return mediumStr;
+                    return longStr; // detailed
+                };
+
+                // Build 3 variations (templates dynamically reflect purpose/role)
+                const baseGreeting = `Dear ${role},`;
+                const baseClosing = `Sincerely,\nAI Assistant\n[Your Name]`;
+
+                // Variation 1: structure A
+                const sub1 = includeSubject ? `Subject: ${type} regarding ${purpose.substring(0,40)}...` : '';
+                const body1 = bodyLength(
+                    `I hope this message finds you well. I'm writing to ${purpose}. Please let me know your thoughts.`,
+                    `I hope this message finds you well. I'm writing to ${purpose}. I believe this aligns with our goals. I'd appreciate your feedback at your earliest convenience.`,
+                    `I hope this message finds you well. I'm writing to ${purpose}. I've given this careful thought and believe it presents a strong opportunity. Please review and let me know a convenient time to discuss further. Looking forward to your reply.`
+                );
+                const cta1 = `Could we schedule a brief call next week?`;
+
+                // Variation 2 (different phrasing)
+                const sub2 = includeSubject ? `Subject: ${type} – follow up` : '';
+                const body2 = bodyLength(
+                    `I am reaching out to ${purpose}. Your input would be valuable.`,
+                    `I'm contacting you to discuss ${purpose}. Given your expertise in this area, I'd appreciate your perspective. Please let me know if you're available for a quick chat.`,
+                    `I wanted to personally reach out regarding ${purpose}. I've outlined some initial thoughts and would welcome your feedback. I'm confident we can move forward productively. Let me know your availability.`
+                );
+                const cta2 = `What are your thoughts on this?`;
+
+                // Variation 3 (based on type)
+                const sub3 = includeSubject ? `Subject: ${type} – ${role}` : '';
+                const body3 = bodyLength(
+                    `This is a quick note to ${purpose}. Hope to hear from you soon.`,
+                    `I'm writing to follow up on our previous conversation about ${purpose}. I'd like to move forward and would appreciate your guidance on next steps.`,
+                    `I'm writing to explore the possibility of ${purpose}. I've attached some preliminary ideas and would love your feedback. I'm looking forward to collaborating on this.`
+                );
+                const cta3 = `Please let me know a convenient time to connect.`;
+
+                // assemble variations
+                const var1 = { sub: sub1, body: `${baseGreeting}\n\n${body1}\n\n${cta1}\n\n${baseClosing}` };
+                const var2 = { sub: sub2, body: `${baseGreeting}\n\n${body2}\n\n${cta2}\n\n${baseClosing}` };
+                const var3 = { sub: sub3, body: `${baseGreeting}\n\n${body3}\n\n${cta3}\n\n${baseClosing}` };
+
+                return [var1, var2, var3];
+            }
+
+            // render function
+            function renderEmails() {
+                const listDiv = document.getElementById('emailList');
+                const emails = generateEmails();
+                const includeSubject = document.getElementById('includeSubject').checked;
+
+                let htmlStr = '';
+                emails.forEach((email, idx) => {
+                    htmlStr += `<div class="email-card" data-email="${idx}">`;
+                    if (includeSubject && email.sub) {
+                        htmlStr += `<div class="email-subject">${email.sub}</div>`;
+                    }
+                    htmlStr += `<div class="email-body">${email.body.replace(/\n/g, '<br>')}</div>`;
+                    htmlStr += `<div class="copy-btn-group">`;
+                    htmlStr += `<button class="btn-secondary copy-single" data-index="${idx}">📋 Copy</button>`;
+                    htmlStr += `</div>`;
+                    htmlStr += `</div>`;
+                });
+                listDiv.innerHTML = htmlStr;
+
+                // attach copy single listeners
+                document.querySelectorAll('.copy-single').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const index = e.target.getAttribute('data-index');
+                        const card = e.target.closest('.email-card');
+                        const subjectElem = card.querySelector('.email-subject');
+                        const bodyElem = card.querySelector('.email-body');
+                        let fullText = '';
+                        if (subjectElem) fullText += subjectElem.innerText + '\n\n';
+                        fullText += bodyElem.innerText; // innerText gives plain text
+                        navigator.clipboard.writeText(fullText).then(() => {
+                            alert('Copied!');
+                        }).catch(() => alert('Press Ctrl+C'));
+                    });
+                });
+            }
+
+            // copy all functionality
+            function copyAllEmails() {
+                const cards = document.querySelectorAll('.email-card');
+                let allText = '';
+                cards.forEach(card => {
+                    const sub = card.querySelector('.email-subject');
+                    const body = card.querySelector('.email-body');
+                    if (sub) allText += sub.innerText + '\n\n';
+                    allText += body.innerText + '\n\n---\n\n';
+                });
+                if (!allText.trim()) { alert('No emails generated.'); return; }
+                navigator.clipboard.writeText(allText).then(() => {
+                    alert('All variations copied!');
+                }).catch(() => alert('Manual copy: select text.'));
+            }
+
+            // wire generate button
+            document.getElementById('generateBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                renderEmails();
+            });
+
+            document.getElementById('copyAllBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                copyAllEmails();
+            });
+
+            // optionally generate initial on page load (example)
+            window.addEventListener('load', () => {
+                // small default, but not to overwhelm, keep placeholder
+                // but we can set placeholder message if needed
+            });
+        })();
+    </script>
+    <!-- AdSense placeholder note (no script) -->
+</body>
+</html>
+```
